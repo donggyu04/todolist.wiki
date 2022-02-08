@@ -23,4 +23,4 @@ dbcp에서 커넥션을 LIFO 알로리즘으로 할당하는데, LIFO는 가장 
         - 예를 들어 min-idle, max-idle 값이 같으면 idle 리소스 관리 관점에서 FIFO나 LIFO나 차이가 없을 것 같음. 어떤 걸 쓰던지 idle 상태의 커넥션을 동일 수로 유지할 것이기 때문에. 하지만 minidle < maxidle인 경우는 다를 것으로 예상, FIFO는 오래된 녀석을 먼저 쓰므로 요청이 적더라도 상대적으로 idle timeout 이 발생하는 커넥션이 LIFO에 비해 작을 것이기 떄문
 
 2. FIFO로 갔을때 문제점?
-    - 아무래도 오래된 녀석부터 먼저 사용되기 때문에 `minEvictableIdleTimeMillis` 을 넘겨 idle 에서 제거되는 커넥션이 LIFO에 비해 적지 않을까 예상. maxidle 값이 설정 돼 있다면 크게 문제될 건 없어보임.. (반환 안되도 사실 계속 쌓이지 않으면 문제 없어보임)
+    - 아무래도 오래된 녀석부터 먼저 사용되기 때문에 `minEvictableIdleTimeMillis` 을 넘겨 idle 에서 제거되는 커넥션이 LIFO에 비해 적지 않을까 예상. maxactive, maxidle 값이 설정 돼 있다면 크게 문제될 건 없어보임.. (반환 안되도 사실 계속 쌓이지 않으면 문제 없어보임)
